@@ -12,7 +12,9 @@
 html { scroll-behavior: auto; }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(120% 90% at 50% 0%, #12203f 0%, #0a1024 38%, var(--bg) 75%),
+    var(--bg);
   color: var(--ink);
   font-family: "Space Grotesk", system-ui, sans-serif;
   overflow-x: hidden;
@@ -38,6 +40,16 @@ body {
   place-items: center;
   overflow: hidden;
   perspective: 1200px;
+}
+
+/* vignette for depth */
+#stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(120% 120% at 50% 50%, transparent 52%, rgba(2,3,8,.55) 100%);
 }
 
 #universe {
