@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QUARKDIVE — the reverse cosmic zoom</title>
+<meta name="description" content="Scroll all the way down. From a human, through cells, molecules, atoms, and into a quark. The reverse cosmic zoom." />
+<meta name="theme-color" content="#05070f" />
+<meta property="og:title" content="QUARKDIVE — the reverse cosmic zoom" />
+<meta property="og:description" content="Scroll from a human all the way down to a quark. A continuous zoom into inner space." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌀</text></svg>" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- starfield / depth backdrop -->
+  <canvas id="dust"></canvas>
+
+  <!-- the zoom stage: a fixed viewport that everything scales within -->
+  <main id="stage" aria-label="Zoom stage">
+    <div id="universe"></div>
+  </main>
+
+  <!-- HUD -->
+  <header class="hud hud-top">
+    <div class="brand">
+      <span class="logo">🌀</span>
+      <span class="wordmark">QUARK<b>DIVE</b></span>
+    </div>
+    <div class="tag">the reverse cosmic zoom</div>
+  </header>
+
+  <div class="hud hud-readout" id="readout">
+    <div class="scaleline">
+      <span class="scaleval" id="scaleval">1 m</span>
+      <span class="scalename" id="scalename">human scale</span>
+    </div>
+    <div class="depthbar"><div class="depthfill" id="depthfill"></div></div>
+    <div class="powers" id="powers">10⁰ m</div>
+  </div>
+
+  <div class="hud hud-caption" id="caption">
+    <h2 id="cap-title">You.</h2>
+    <p id="cap-body">A human being. About 1.7&nbsp;metres of mostly water and stubbornness. Scroll down to fall inward.</p>
+  </div>
+
+  <div class="hud hud-hint" id="hint">
+    <span class="arrow">↓</span> scroll to dive inward <span class="arrow">↓</span>
+  </div>
+
+  <div class="hud hud-bottom" id="finale">
+    <h2>You hit the bottom of reality.</h2>
+    <p>An up quark. ~10<sup>−18</sup> m — and possibly a point with no size at all. Below this, physics just shrugs.</p>
+    <button id="restart">↑ climb back out</button>
+  </div>
+
+  <!-- scroll track: gives us something tall to scroll through -->
+  <div id="track" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
