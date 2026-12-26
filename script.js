@@ -333,6 +333,10 @@ function render() {
   ticking = false;
 }
 
+// Visitors who ask their system for less motion get no drifting particles and no
+// long smooth scroll through every level.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 let ticking = false;
 function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -340,7 +344,7 @@ window.addEventListener("resize", () => requestAnimationFrame(render));
 capBody.style.transition = capTitle.style.transition = "opacity .25s";
 
 document.getElementById("restart").addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
 });
 
 /* ---- dust: colourful particles streaming past you as you dive ------- */
@@ -360,6 +364,7 @@ for (let i = 0; i < 150; i++) parts.push({ a: rnd() * Math.PI * 2, r: rnd(), z: 
 
 let prevY = 0, vel = 0;
 function dustLoop() {
+  if (reducedMotion.matches) { dx.clearRect(0, 0, W, H); return; }
   vel += ((window.scrollY - prevY) - vel) * 0.1;
   prevY = window.scrollY;
   const speed = 0.0009 + Math.min(0.02, Math.abs(vel) * 0.00008);
@@ -380,4 +385,5 @@ function dustLoop() {
   requestAnimationFrame(dustLoop);
 }
 dustLoop();
+reducedMotion.addEventListener("change", () => { if (!reducedMotion.matches) { prevY = window.scrollY; vel = 0; dustLoop(); } });
 render();
